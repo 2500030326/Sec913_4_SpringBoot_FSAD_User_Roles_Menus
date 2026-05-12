@@ -1,32 +1,44 @@
 package mth.models;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table
+@Table(name = "rolesmapping")
 public class Rolesmapping {
 
-	@Id
-	Long role;
-	
-	@Id
-	Long mid;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	public Long getRole() {
-		return role;
-	}
+    private Integer mid;
 
-	public void setRole(Long role) {
-		this.role = role;
-	}
+    private Integer role;
 
-	public Long getMid() {
-		return mid;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setMid(Long mid) {
-		this.mid = mid;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Integer getMid() {
+        return mid;
+    }
+
+    public void setMid(Integer mid) {
+        this.mid = mid;
+    }
+
+    public Integer getRole() {
+        return role;
+    }
+
+    public void setRole(Integer role) {
+        this.role = role;
+    }
 }
